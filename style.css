@@ -1,0 +1,665 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB, #E0F7FA); /* Sky background */
+    color: #333;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: background 1s ease-in-out, color 1s ease-in-out;
+    animation: fadeInPage 0.8s ease-out;
+}
+
+/* Navigation */
+nav {
+    background-color: #ffb74d;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    transition: background-color 1s ease;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: auto;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background-color: #e65100;
+}
+
+/* Active Page Style (Jo page khula hai wo alag dikhega) */
+nav a.active {
+    background-color: white;
+    color: #e65100;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 10px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+    transition: background 1s ease, box-shadow 1s ease, color 1s ease;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    background: linear-gradient(to right, #ff5722, #ff9800, #ffeb3b, #4caf50, #2196f3, #9c27b0, #ff5722);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: slideInRight 1.5s ease-out, rainbow 4s linear infinite;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Kite Animation Elements */
+.kite-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.kite {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    animation: fly 6s infinite ease-in-out alternate;
+    pointer-events: auto;
+    cursor: crosshair;
+    transform-origin: center bottom;
+}
+
+/* SVG Styling inside Kite */
+.kite svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(5px 10px 5px rgba(0,0,0,0.2));
+}
+
+/* Cloud Styles */
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+    z-index: 0; /* Patango ke piche */
+    animation: moveCloud linear infinite;
+}
+
+.cloud::after, .cloud::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::after { width: 40px; height: 40px; top: -20px; left: 15px; }
+.cloud::before { width: 60px; height: 60px; top: -35px; left: 35px; }
+
+/* Star and Moon Styles */
+.star {
+    position: absolute;
+    background: #fff59d;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 1s;
+    z-index: 0;
+}
+
+/* Chakri Styles */
+.chakri {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    z-index: 1;
+    animation: floatChakri 8s infinite ease-in-out alternate;
+    opacity: 0.9;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.moon {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80px;
+    height: 80px;
+    background: #fdfd96;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #fdfd96, 0 0 50px #ffeb3b;
+    opacity: 0;
+    transition: opacity 1s;
+    z-index: 0;
+}
+
+/* Shooting Star Styles */
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,1), rgba(255,255,255,0));
+    transform: rotate(-45deg);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    animation: shoot 2s linear;
+}
+
+/* Laddu Styles */
+.laddu-plate {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.laddu {
+    width: 60px;
+    height: 60px;
+    background-color: #d7ccc8;
+    background-image: radial-gradient(#8d6e63 15%, transparent 16%), radial-gradient(#8d6e63 15%, transparent 16%);
+    background-size: 10px 10px;
+    background-position: 0 0, 5px 5px;
+    border-radius: 50%;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2), 5px 5px 10px rgba(0,0,0,0.3);
+    border: 2px solid #a1887f;
+    transition: transform 0.3s;
+}
+
+.laddu:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+/* Laddu Image Animation */
+.laddu-img {
+    animation: rotateImage 20s linear infinite;
+}
+
+@keyframes rotateImage {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Animations */
+@keyframes fly {
+    0% { transform: translateY(0) translateX(0) rotate(-5deg) scale(1); }
+    50% { transform: translateY(-20px) translateX(15px) rotate(5deg) scale(1.05); }
+    100% { transform: translateY(0) translateX(0) rotate(-5deg) scale(1); }
+}
+
+@keyframes flyUp {
+    0% { top: 110%; transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(30px) rotate(10deg); }
+    50% { transform: translateX(-30px) rotate(-10deg); }
+    75% { transform: translateX(15px) rotate(5deg); }
+    100% { top: -20%; transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes slideInRight {
+    0% { transform: translateX(100vw); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes rainbow {
+    to { background-position: 200% center; }
+}
+
+@keyframes moveCloud {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(120vw); }
+}
+
+@keyframes floatChakri {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Thread Animation */
+.thread {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 0;
+    background: rgba(255, 255, 255, 0.8);
+    transform-origin: top center;
+    animation: shootThread 1s ease-out forwards;
+    z-index: -1;
+}
+
+@keyframes shootThread {
+    to { height: 500px; opacity: 0; }
+}
+
+.small-kite {
+    position: absolute;
+    bottom: 0;
+    left: -12px;
+    width: 25px;
+    height: 25px;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes shoot {
+    0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateX(-300px) translateY(300px) rotate(-45deg); opacity: 0; }
+}
+
+@keyframes moonPulse {
+    0% { box-shadow: 0 0 20px #fdfd96, 0 0 50px #ffeb3b; transform: scale(1); }
+    50% { box-shadow: 0 0 50px #fdfd96, 0 0 90px #ffeb3b; transform: scale(1.05); }
+    100% { box-shadow: 0 0 20px #fdfd96, 0 0 50px #ffeb3b; transform: scale(1); }
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Shubhkamnayein Page Styles */
+.bg-bhagwan {
+    /* Divine Sunrise Background */
+    background: linear-gradient(rgba(255, 243, 224, 0.85), rgba(255, 243, 224, 0.6)), url('https://images.unsplash.com/photo-1566412275248-47594950f02d?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.shayari-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 15px;
+    border: 3px solid #ff9800;
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #bf360c;
+    font-weight: bold;
+    font-style: italic;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    animation: fadeInUp 1.5s ease-out;
+    transition: background 1s ease, border-color 1s ease, color 1s ease;
+}
+
+.animate-text {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    h1 { font-size: 2.5rem; }
+    nav a { font-size: 1rem; }
+    .kite { width: 60px; height: 60px; }
+    
+    nav { justify-content: flex-end; }
+    .hamburger { display: flex; }
+    
+    /* Container adjustment for mobile */
+    .container {
+        padding: 20px 15px;
+        margin-bottom: 80px; /* Bottom space for floating button */
+    }
+
+    /* Navbar Animation Effect */
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 0;
+        gap: 15px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease-out;
+    }
+    
+    nav ul.active { max-height: 300px; opacity: 1; margin-top: 15px; }
+    
+    /* Hide text in Night Mode button on mobile */
+    #theme-toggle .text { display: none; }
+    
+    /* Move button to bottom-right on mobile (Floating Action Button) */
+    #theme-toggle { 
+        padding: 0;
+        top: auto;
+        bottom: 30px;
+        right: 20px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Gallery Image Adjustment */
+    .gallery-item { height: 120px; }
+    /* Modal adjustment */
+    .modal-content {
+        width: 95%;
+        margin-top: 0;
+    }
+
+    /* Mobile par Shine Effect auto-play karein (kyunki hover nahi hota) */
+    .gallery-item::before {
+        animation: shine 3s infinite;
+    }
+    .gallery-item:nth-child(odd)::before {
+        animation-delay: 0s;
+    }
+    .gallery-item:nth-child(even)::before {
+        animation-delay: 1.5s;
+    }
+}
+
+/* Game Styles */
+#scoreboard {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    font-weight: bold;
+    color: #d84315;
+    z-index: 2000;
+    border: 2px solid #ff9800;
+}
+
+.kite.cut, .small-kite.cut {
+    animation: fall 1.5s ease-in forwards !important;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* WhatsApp Share Button */
+.whatsapp-btn {
+    display: inline-block;
+    background-color: #25D366;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s, background-color 0.3s;
+    animation: fadeInUp 2s ease-out;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.05);
+}
+
+/* God Image Style */
+.god-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #ff9800;
+    box-shadow: 0 0 20px #ff9800, 0 0 40px #ff5722;
+    object-fit: cover;
+    margin-bottom: 10px;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #ff9800; }
+    to { box-shadow: 0 0 40px #ff5722, 0 0 60px #ffeb3b; }
+}
+
+/* Night Mode Styles */
+body.night-mode {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364) !important; /* Deep Night Sky */
+    color: #f1f1f1;
+}
+
+body.night-mode .container, 
+body.night-mode .shayari-box {
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border-color: #ffeb3b;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+body.night-mode nav {
+    background-color: #263238;
+}
+
+body.night-mode .kite svg {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); /* Glowing Kites */
+}
+
+body.night-mode .cloud {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0.3;
+}
+
+body.night-mode .star {
+    opacity: 1;
+    animation: twinkle 2s infinite ease-in-out alternate;
+}
+
+body.night-mode .moon {
+    opacity: 1;
+    animation: moonPulse 3s infinite ease-in-out;
+}
+
+/* Night Mode Toggle Button */
+#theme-toggle {
+    position: fixed;
+    top: 85px;
+    right: 20px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    background: #333;
+    color: white;
+    cursor: pointer;
+    z-index: 2000;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+body.night-mode #theme-toggle {
+    background: #ffeb3b;
+    color: #333;
+    box-shadow: 0 0 15px #ffeb3b;
+}
+
+/* Gallery Item Wrapper for Shine Effect */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    height: 200px;
+    cursor: pointer;
+}
+
+/* Gallery Image Styles */
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+    display: block;
+}
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+/* Shine Effect */
+.gallery-item::before {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    z-index: 2;
+    display: block;
+    content: '';
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 100%);
+    transform: skewX(-25deg);
+    pointer-events: none;
+}
+
+.gallery-item:hover::before {
+    animation: shine 0.75s;
+}
+
+@keyframes shine {
+    100% {
+        left: 125%;
+    }
+}
+
+/* Modal (Popup) Styles */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 3000; 
+    padding-top: 0; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.9); 
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 10px;
+    animation: zoomIn 0.3s;
+}
+
+@keyframes zoomIn {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Next & Previous Buttons */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -50px;
+    color: white;
+    font-weight: bold;
+    font-size: 30px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    text-decoration: none;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
