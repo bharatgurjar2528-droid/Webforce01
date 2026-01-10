@@ -310,19 +310,32 @@ function createKite(container, colors) {
     const duration = isFast ? 3 + Math.random() * 2 : 5 + Math.random() * 5; 
 
     const delay = Math.random() * 5;        // Delay: 0s se 5s
+    
+    // Random Animation Name (Hawa ka effect)
+    const animNames = ['sway1', 'sway2', 'sway3'];
+    kite.style.animationName = animNames[Math.floor(Math.random() * animNames.length)];
 
     kite.style.left = `${left}%`;
     kite.style.top = `${top}%`;
     kite.style.animationDuration = `${duration}s`;
     kite.style.animationDelay = `${delay}s`;
     // Scale set karein taaki kuch patangein dur aur kuch paas lagein
-    kite.style.transform = `scale(${scale})`;
+    kite.style.setProperty('--scale', scale);
 
     // SVG (Patang ka design)
     kite.innerHTML = `
-        <svg viewBox="0 0 100 100">
-            <polygon points="50,0 100,50 50,100 0,50" fill="${color}"/>
-            <path d="M50,100 Q60,120 50,140" stroke="black" fill="none"/>
+        <svg viewBox="0 0 100 120" style="overflow: visible;">
+            <!-- Patang ki Body -->
+            <polygon points="50,0 100,50 50,100 0,50" fill="${color}" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+            
+            <!-- Seedhi Lakdi (Spine) -->
+            <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(0,0,0,0.4)" stroke-width="2" />
+            
+            <!-- Mudi hui Lakdi (Bow) -->
+            <path d="M0,50 Q50,10 100,50" fill="none" stroke="rgba(0,0,0,0.4)" stroke-width="2" />
+            
+            <!-- Poonch (Tail) -->
+            <polygon points="50,100 40,115 60,115" fill="${color}" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
         </svg>
     `;
 
